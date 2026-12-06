@@ -8,14 +8,14 @@ import { CROPS, SITE } from '../data/site';
     <div class="wrap">
       <h1>ผักที่ใช้ปุ๋ย AB สูตรผักใบได้</h1>
       <p>สูตรปัจจุบันทำมาสำหรับผักใบในระบบไร้ดิน ใช้อัตรา {SITE.dosePerLitre} cc ต่อลิตรเท่ากันทุกชนิด และคุม pH {SITE.phRange}</p>
-      <div class="grid g3" style="margin:24px 0">
-        {CROPS.map((c) => <div class="card" style="display:flex;gap:14px;align-items:center"><img src={c.img} alt="" width="72" height="72" loading="lazy" /><div><h3 style="margin:0">{c.name}</h3><div class="small">{c.en}</div></div></div>)}
+      <div class="grid g3 crop-grid" style="margin:24px 0">
+        {CROPS.map((c) => <div class="card crop-card"><img src={c.img} alt={`${c.name} ปลูกไฮโดรโปนิกส์`} width="480" height="480" loading="lazy" /><h3 style="margin:10px 0 0">{c.name}</h3><div class="small">{c.en}</div></div>)}
       </div>
       <h2>ระบบปลูกที่ใช้ได้</h2>
       <div class="grid g3">
-        <div class="card"><h3>กล่องโฟม</h3><p>ระบบน้ำนิ่งสำหรับมือใหม่ ปลูกที่บ้านได้</p></div>
-        <div class="card"><h3>ราง NFT</h3><p>ระบบน้ำไหลวน เหมาะกับฟาร์มผักสลัด</p></div>
-        <div class="card"><h3>Ebb &amp; Flow</h3><p>ระบบน้ำขึ้นลง เช่น เคล และไอซ์แพลนท์</p></div>
+        <div class="card sys-card"><img src="/img/sys-foam-box-v1.webp" alt="ระบบกล่องโฟม" width="960" height="640" loading="lazy" /><h3>กล่องโฟม</h3><p>ระบบน้ำนิ่งสำหรับมือใหม่ ปลูกที่บ้านได้</p></div>
+        <div class="card sys-card"><img src="/img/sys-nft-v1.webp" alt="ระบบราง NFT" width="960" height="640" loading="lazy" /><h3>ราง NFT</h3><p>ระบบน้ำไหลวน เหมาะกับฟาร์มผักสลัด</p></div>
+        <div class="card sys-card"><img src="/img/sys-ebb-flow-v1.webp" alt="ระบบEbb &amp; Flow" width="960" height="640" loading="lazy" /><h3>Ebb &amp; Flow</h3><p>ระบบน้ำขึ้นลง เช่น เคล และไอซ์แพลนท์</p></div>
       </div>
       <div class="notice" style="margin-top:28px">สูตรสำหรับพืชผล เช่น แตงกวา มะเขือเทศ สตรอว์เบอร์รี เมลอน และมะเดื่อ กำลังจะตามมา สอบถามได้ทาง LINE {SITE.lineId}</div>
       <div style="margin-top:28px"><OrderButtons /></div>
