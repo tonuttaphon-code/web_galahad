@@ -52,12 +52,12 @@ export const waterPerSet = (v: Variant) => Math.floor((v.litresEach * 1000) / SI
 export const costPerLitre = (v: Variant) => v.price / ((v.litresEach * 1000) / SITE.dosePerLitre);
 
 export const CROPS = [
-  { name: 'ผักสลัด', en: 'Lettuce', img: '/img/crop-lettuce-v1.webp' },
-  { name: 'กรีนโอ๊ค', en: 'Green oak', img: '/img/crop-green-oak-v1.webp' },
-  { name: 'เรดโอ๊ค', en: 'Red oak', img: '/img/crop-red-oak-v1.webp' },
-  { name: 'คะน้า', en: 'Chinese kale', img: '/img/crop-kana-v1.webp' },
-  { name: 'ขึ้นฉ่าย', en: 'Celery', img: '/img/crop-celery-v1.webp' },
-  { name: 'ไข่ผำ', en: 'Wolffia', img: '/img/crop-wolffia-v1.webp' },
+  { name: 'ผักสลัด', en: 'Lettuce', img: '/img/crop-lettuce-v2.webp' },
+  { name: 'กรีนโอ๊ค', en: 'Green oak', img: '/img/crop-green-oak-v2.webp' },
+  { name: 'เรดโอ๊ค', en: 'Red oak', img: '/img/crop-red-oak-v2.webp' },
+  { name: 'คะน้า', en: 'Chinese kale', img: '/img/crop-kana-v2.webp' },
+  { name: 'ขึ้นฉ่าย', en: 'Celery', img: '/img/crop-celery-v2.webp' },
+  { name: 'ไข่ผำ', en: 'Wolffia', img: '/img/crop-wolffia-v2.webp' },
 ];
 
 export const FAQ: { q: string; a: string }[] = [
