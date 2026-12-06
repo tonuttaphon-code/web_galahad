@@ -4,76 +4,76 @@
    ========================================================= */
 
 /* ---------- ส่วนที่ทั้ง 3 ธีมใช้ร่วมกัน: ตัดความเป็นการ์ตูนออก ---------- */
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]){
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]){
   --r:var(--card-r);
 }
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .mascot{display:none}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .mark{display:block;color:var(--primary)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .hero::after,
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .hero .wave{display:none}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) body{background:var(--bg);color:var(--text);font-family:var(--body)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) :is(h1,h2,h3){color:var(--heading);font-family:var(--head)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) h1{font-weight:700;letter-spacing:-.01em}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) h2{font-weight:600}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) a{color:var(--primary)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .small{color:var(--muted)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .eyebrow{color:var(--accent-text);font:600 13px var(--body);letter-spacing:.14em}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .mascot{display:none}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .mark{display:block;color:var(--primary)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .hero::after,
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .hero .wave{display:none}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) body{background:var(--bg);color:var(--text);font-family:var(--body)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) :is(h1,h2,h3){color:var(--heading);font-family:var(--head)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) h1{font-weight:700;letter-spacing:-.01em}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) h2{font-weight:600}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) a{color:var(--primary)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .small{color:var(--muted)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .eyebrow{color:var(--accent-text);font:600 13px var(--body);letter-spacing:.14em}
 /* ปุ่ม: แบน เรียบ */
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn{border:1px solid transparent;box-shadow:none;border-radius:var(--btn-r);font:600 16px/1 var(--body);min-height:48px;padding:14px 22px;transition:background .15s,border-color .15s,transform .15s}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn::after{content:'→';font-size:1em}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn:active{transform:none;box-shadow:none}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn-primary{background:var(--primary);color:var(--on-primary)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn-primary:hover{background:var(--primary-2)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn-line{background:var(--cta);color:var(--on-cta);border-color:var(--cta)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn-line:hover{filter:brightness(1.08)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn-ghost{background:transparent;color:var(--heading);border-color:var(--line-c)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn-ghost:hover{border-color:var(--heading)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn-sm{min-height:40px;padding:10px 16px;font-size:15px}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .btn{border:1px solid transparent;box-shadow:none;border-radius:var(--btn-r);font:600 16px/1 var(--body);min-height:48px;padding:14px 22px;transition:background .15s,border-color .15s,transform .15s}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .btn::after{content:'→';font-size:1em}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .btn:active{transform:none;box-shadow:none}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .btn-primary{background:var(--primary);color:var(--on-primary)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .btn-primary:hover{background:var(--primary-2)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .btn-line{background:var(--cta);color:var(--on-cta);border-color:var(--cta)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .btn-line:hover{filter:brightness(1.08)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .btn-ghost{background:transparent;color:var(--heading);border-color:var(--line-c)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .btn-ghost:hover{border-color:var(--heading)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .btn-sm{min-height:40px;padding:10px 16px;font-size:15px}
 /* การ์ด ไทล์ ตาราง */
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) :is(.card,.tile,.variant,.crop,.steps li,details){background:var(--surface);border:1px solid var(--line-c);border-radius:var(--card-r);box-shadow:none}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .section.alt{background:var(--bg-alt)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .section.alt .card{background:var(--surface)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .tile:hover{transform:none;border-color:var(--primary)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .tile b{color:var(--heading);font-family:var(--head)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) :is(.tile .ico,.feature .ico){background:var(--icon-bg);border-radius:calc(var(--card-r) - 2px)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .feature .ico img,
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .tile .ico img{filter:var(--icon-filter)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) table{background:var(--surface);border:1px solid var(--line-c);border-radius:var(--card-r)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) :is(th,td){border-bottom:1px solid var(--line-c)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) th{background:var(--th-bg);color:var(--th-ink);font-family:var(--body);font-weight:600;font-size:14px;letter-spacing:.02em}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .steps li::before{background:var(--primary);color:var(--on-primary);border-radius:var(--btn-r);font-family:var(--num)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) summary{color:var(--heading);font-family:var(--head);font-weight:600}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) :is(.stat,.proof-grid .num,.variant .price,.calc-out output){font-family:var(--num);font-weight:600;color:var(--heading)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .tag{background:var(--icon-bg);color:var(--heading);border-radius:var(--btn-r)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .notice{background:var(--bg-alt);border-left-color:var(--accent)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) :is(.card,.tile,.variant,.crop,.steps li,details){background:var(--surface);border:1px solid var(--line-c);border-radius:var(--card-r);box-shadow:none}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .section.alt{background:var(--bg-alt)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .section.alt .card{background:var(--surface)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .tile:hover{transform:none;border-color:var(--primary)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .tile b{color:var(--heading);font-family:var(--head)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) :is(.tile .ico,.feature .ico){background:var(--icon-bg);border-radius:calc(var(--card-r) - 2px)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .feature .ico img,
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .tile .ico img{filter:var(--icon-filter)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) table{background:var(--surface);border:1px solid var(--line-c);border-radius:var(--card-r)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) :is(th,td){border-bottom:1px solid var(--line-c)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) th{background:var(--th-bg);color:var(--th-ink);font-family:var(--body);font-weight:600;font-size:14px;letter-spacing:.02em}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .steps li::before{background:var(--primary);color:var(--on-primary);border-radius:var(--btn-r);font-family:var(--num)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) summary{color:var(--heading);font-family:var(--head);font-weight:600}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) :is(.stat,.proof-grid .num,.variant .price,.calc-out output){font-family:var(--num);font-weight:600;color:var(--heading)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .tag{background:var(--icon-bg);color:var(--heading);border-radius:var(--btn-r)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .notice{background:var(--bg-alt);border-left-color:var(--accent)}
 /* header / proof / cta / footer */
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .site-header{background:var(--header-bg);border-bottom:1px solid var(--line-c)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .brand b{color:var(--heading);font-family:var(--head);font-weight:700}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .brand small{color:var(--accent-text);font-family:var(--body)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .nav a{font:500 15px var(--body);color:var(--text);border-radius:var(--btn-r)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .nav a:hover,
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .nav a[aria-current]{background:var(--icon-bg);color:var(--heading)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .proof{background:var(--surface);border-color:var(--line-c)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .proof-grid div{border-color:var(--line-c)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .proof-grid span{color:var(--muted)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .cta-box{background:var(--cta-bg);border:0;border-radius:var(--card-r);color:var(--cta-ink)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .cta-box h2{color:var(--cta-ink)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .cta-box .btn-ghost{color:var(--cta-ink);border-color:rgba(255,255,255,.35)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .site-footer{background:var(--footer-bg);color:var(--footer-ink)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .f-brand{font-family:var(--head);font-weight:700}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .f-brand span,
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .f-h{color:var(--accent);font-family:var(--body)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .mobile-bar{background:var(--header-bg);border-color:var(--line-c)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .photo{border-radius:var(--card-r)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .site-header{background:var(--header-bg);border-bottom:1px solid var(--line-c)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .brand b{color:var(--heading);font-family:var(--head);font-weight:700}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .brand small{color:var(--accent-text);font-family:var(--body)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .nav a{font:500 15px var(--body);color:var(--text);border-radius:var(--btn-r)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .nav a:hover,
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .nav a[aria-current]{background:var(--icon-bg);color:var(--heading)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .proof{background:var(--surface);border-color:var(--line-c)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .proof-grid div{border-color:var(--line-c)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .proof-grid span{color:var(--muted)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .cta-box{background:var(--cta-bg);border:0;border-radius:var(--card-r);color:var(--cta-ink)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .cta-box h2{color:var(--cta-ink)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .cta-box .btn-ghost{color:var(--cta-ink);border-color:rgba(255,255,255,.35)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .site-footer{background:var(--footer-bg);color:var(--footer-ink)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .f-brand{font-family:var(--head);font-weight:700}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .f-brand span,
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .f-h{color:var(--accent);font-family:var(--body)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .mobile-bar{background:var(--header-bg);border-color:var(--line-c)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .photo{border-radius:var(--card-r)}
 /* เครื่องคำนวณ */
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .calc{background:var(--surface);color:var(--text);border:1px solid var(--line-c);box-shadow:none;border-radius:var(--card-r)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .calc label{font-family:var(--head);color:var(--heading);font-weight:600}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .calc-input input,
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .calc select{border:1px solid var(--line-c);border-radius:var(--btn-r);font-family:var(--num);color:var(--heading);background:var(--bg)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .chip{border:1px solid var(--line-c);box-shadow:none;background:var(--bg);color:var(--text);border-radius:var(--btn-r);font-family:var(--body)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .chip[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .calc-out div{background:var(--bg-alt);border-radius:calc(var(--card-r) - 2px)}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) #calc-note{color:var(--muted)!important}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .calc{background:var(--surface);color:var(--text);border:1px solid var(--line-c);box-shadow:none;border-radius:var(--card-r)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .calc label{font-family:var(--head);color:var(--heading);font-weight:600}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .calc-input input,
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .calc select{border:1px solid var(--line-c);border-radius:var(--btn-r);font-family:var(--num);color:var(--heading);background:var(--bg)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .chip{border:1px solid var(--line-c);box-shadow:none;background:var(--bg);color:var(--text);border-radius:var(--btn-r);font-family:var(--body)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .chip[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .calc-out div{background:var(--bg-alt);border-radius:calc(var(--card-r) - 2px)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) #calc-note{color:var(--muted)!important}
 
 /* =========================================================
    A · PRO — "Agronomy Pro" ขาวสะอาด เขียวเข้ม แบบบริษัทปุ๋ยระดับสากล
@@ -145,3 +145,76 @@
 [data-theme=heritage] h2::after{content:'';position:absolute;left:0;bottom:0;width:48px;height:2px;background:var(--accent)}
 [data-theme=heritage] .cta-box h2::after{background:#E2C57A}
 [data-theme=heritage] .cta-box .btn-line{background:#E2C57A;color:#13352A;border-color:#E2C57A}
+
+/* =========================================================
+   D · FIELD — ขาว เขียวป่า + ส้มเป็นปุ่มสั่งซื้อ (เขียวนำ ส้มเน้น)
+   ========================================================= */
+[data-theme=field]{
+  --bg:#FFFFFF; --bg-alt:#F3F7F2; --surface:#FFFFFF; --line-c:#DCE6DA;
+  --text:#22302A; --muted:#5B6B62; --heading:#0E4A2B;
+  --primary:#0E5A34; --primary-2:#137042; --on-primary:#fff;
+  --accent:#F07C1E; --accent-text:#D2620A; --icon-bg:#FFF1E4; --icon-filter:none;
+  --cta:#F07C1E; --on-cta:#fff; --cta-bg:#0E4A2B; --cta-ink:#fff;
+  --th-bg:#0E5A34; --th-ink:#fff; --header-bg:rgba(255,255,255,.96);
+  --footer-bg:#0B3320; --footer-ink:#C9D8CE;
+  --head:'IBM Plex Sans Thai',sans-serif; --body:'IBM Plex Sans Thai',sans-serif; --num:'IBM Plex Sans Thai',sans-serif;
+  --card-r:12px; --btn-r:10px;
+}
+[data-theme=field] .hero{background:linear-gradient(115deg,#0E5A34 0%,#0E4A2B 58%,#0B3D24 100%);padding:68px 0 60px;position:relative}
+[data-theme=field] .hero::before{content:'';position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(240,124,30,.35),transparent 70%)}
+[data-theme=field] .hero h1{color:#fff} [data-theme=field] .hero h1 em{color:#FFB067;font-weight:600}
+[data-theme=field] .hero p.lead{color:#D6E6DA} [data-theme=field] .hero-eyebrow{color:#FFB067}
+[data-theme=field] .hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
+[data-theme=field] .hero-visual{background:#fff;border-radius:16px;padding:18px;position:relative}
+[data-theme=field] .proof{border-bottom:3px solid #F07C1E}
+[data-theme=field] .feature .ico img{filter:invert(45%) sepia(90%) saturate(1500%) hue-rotate(350deg) brightness(95%)}
+[data-theme=field] .cta-box .btn-line{background:#F07C1E;border-color:#F07C1E}
+
+/* =========================================================
+   E · HARVEST — หัวสีขาว ส้มนำในปุ่ม/ตัวเลข เขียวเข้มเป็นโครง แบบโรงงานปุ๋ยสมัยใหม่
+   ========================================================= */
+[data-theme=harvest]{
+  --bg:#FAFAF7; --bg-alt:#FFFFFF; --surface:#FFFFFF; --line-c:#E6E4DC;
+  --text:#1F2A24; --muted:#5F665F; --heading:#123B26;
+  --primary:#123B26; --primary-2:#1B5236; --on-primary:#fff;
+  --accent:#FF7A00; --accent-text:#E06A00; --icon-bg:#123B26; --icon-filter:invert(1);
+  --cta:#FF7A00; --on-cta:#fff; --cta-bg:#FF7A00; --cta-ink:#fff;
+  --th-bg:#123B26; --th-ink:#fff; --header-bg:rgba(250,250,247,.96);
+  --footer-bg:#123B26; --footer-ink:#C7D3CB;
+  --head:'Kanit',sans-serif; --body:'IBM Plex Sans Thai',sans-serif; --num:'Kanit',sans-serif;
+  --card-r:14px; --btn-r:999px;
+}
+[data-theme=harvest] h1,[data-theme=harvest] h2{font-weight:600}
+[data-theme=harvest] .hero{background:#FAFAF7;padding:60px 0 40px}
+[data-theme=harvest] .hero h1{color:var(--heading)} [data-theme=harvest] .hero h1 em{color:#FF7A00;font-weight:500}
+[data-theme=harvest] .hero p.lead{color:var(--muted)} [data-theme=harvest] .hero-eyebrow{color:#E06A00}
+[data-theme=harvest] .hero-visual{background:radial-gradient(circle at 50% 60%,#FFE7CF,#FFF6EC 60%,#FAFAF7 75%);border-radius:24px;padding:20px}
+[data-theme=harvest] .proof{background:#123B26;border:0}
+[data-theme=harvest] .proof-grid div{border-color:rgba(255,255,255,.12)}
+[data-theme=harvest] .proof-grid .num{color:#FF9A3D} [data-theme=harvest] .proof-grid span{color:#C7D3CB}
+[data-theme=harvest] .cta-box .btn-line{background:#123B26;border-color:#123B26}
+[data-theme=harvest] .cta-box .btn-ghost{border-color:rgba(255,255,255,.6)}
+[data-theme=harvest] .site-footer .f-brand span,[data-theme=harvest] .f-h{color:#FF9A3D}
+
+/* =========================================================
+   F · TERRA — โทนอุ่น เขียวมะกอก + ส้มอิฐ ดูเป็นธรรมชาติแต่ทางการ
+   ========================================================= */
+[data-theme=terra]{
+  --bg:#F8F5EF; --bg-alt:#EFEBE2; --surface:#FFFFFF; --line-c:#E2DBCD;
+  --text:#2B2A24; --muted:#6A665A; --heading:#1F3D2B;
+  --primary:#2E5E3E; --primary-2:#3A7350; --on-primary:#fff;
+  --accent:#C8551E; --accent-text:#B24A17; --icon-bg:#F6E3D6; --icon-filter:none;
+  --cta:#C8551E; --on-cta:#fff; --cta-bg:#1F3D2B; --cta-ink:#F8F5EF;
+  --th-bg:#EFEBE2; --th-ink:#1F3D2B; --header-bg:rgba(248,245,239,.96);
+  --footer-bg:#1F3D2B; --footer-ink:#D3CFC2;
+  --head:'IBM Plex Sans Thai',sans-serif; --body:'IBM Plex Sans Thai',sans-serif; --num:'IBM Plex Sans Thai',sans-serif;
+  --card-r:16px; --btn-r:12px;
+}
+[data-theme=terra] h1{font-weight:700}
+[data-theme=terra] .hero{background:linear-gradient(180deg,#F8F5EF,#EFEBE2);padding:64px 0 56px}
+[data-theme=terra] .hero h1{color:var(--heading)} [data-theme=terra] .hero h1 em{color:#C8551E;font-weight:600}
+[data-theme=terra] .hero p.lead{color:var(--muted)} [data-theme=terra] .hero-eyebrow{color:#B24A17}
+[data-theme=terra] .hero-visual{background:#2E5E3E;border-radius:28px;padding:22px}
+[data-theme=terra] .proof{background:#F8F5EF}
+[data-theme=terra] .proof-grid .num{color:#C8551E}
+[data-theme=terra] .cta-box .btn-line{background:#C8551E;border-color:#C8551E}

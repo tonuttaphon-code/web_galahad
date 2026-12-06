@@ -1,1 +1,1 @@
-export const THEME: 'classic' | 'pro' | 'lab' | 'heritage' = 'pro';
+export const THEME: string = 'field';
