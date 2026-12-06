@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import OrderButtons from '../components/OrderButtons.astro';
+import { FAQ } from '../data/site';
+const schema = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="คำถามที่พบบ่อย ปุ๋ย AB ไฮโดรโปนิกส์" description="ตอบคำถามเรื่องปุ๋ย AB กาลาฮัด วิธีผสม อัตราใช้ pH ผักที่ใช้ได้ ทะเบียน และช่องทางสั่งซื้อ" schema={schema}>
+  <section class="section">
+    <div class="wrap" style="max-width:820px">
+      <h1>คำถามที่พบบ่อย</h1>
+      {FAQ.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <div style="margin-top:28px"><OrderButtons text="มีคำถามเรื่องปุ๋ยกาลาฮัดครับ/ค่ะ" /></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,49 @@
+---
+import { PRODUCT, SITE } from '../data/site';
+const presets = [20, 24, 50, 100, 200, 500, 1000];
+---
+<div class="calc" id="calc" data-dose={SITE.dosePerLitre} data-variants={JSON.stringify(PRODUCT.variants)}>
+  <label for="litres">น้ำในถังของคุณกี่ลิตร?</label>
+  <div class="calc-input">
+    <input id="litres" type="number" inputmode="decimal" min="1" max="100000" step="1" value="100" aria-describedby="calc-note" />
+    <span style="font:700 20px var(--head)">ลิตร</span>
+  </div>
+  <div class="chips" role="group" aria-label="ปริมาณน้ำที่ใช้บ่อย">
+    {presets.map((p) => <button type="button" class="chip" data-l={p} aria-pressed={p === 100 ? 'true' : 'false'}>{p === 24 ? '24 ล. (กล่องโฟม)' : `${p} ล.`}</button>)}
+  </div>
+  <label for="variant" style="font-size:16px">คิดราคาจากชุด</label><br />
+  <select id="variant">
+    {PRODUCT.variants.map((v, i) => <option value={i}>{v.name} ({v.price} บาท)</option>)}
+  </select>
+  <div class="calc-out" aria-live="polite">
+    <div class="oa"><span>ใส่ปุ๋ย A</span><output id="outA">70</output> cc</div>
+    <div class="ob"><span>ใส่ปุ๋ย B</span><output id="outB">70</output> cc</div>
+    <div><span>ค่าปุ๋ยโดยประมาณ</span><output id="outCost">–</output> บาท</div>
+    <div><span>ชุดเดียวผสมได้</span><output id="outTanks">–</output> ถัง</div>
+  </div>
+  <p id="calc-note" class="small" style="color:#CFE3C2;margin:14px 0 0">สูตร: ปุ๋ย A และ B อย่างละ {SITE.dosePerLitre} cc ต่อน้ำ 1 ลิตร คุม pH {SITE.phRange} ใส่ A ให้ละลายก่อนแล้วจึงใส่ B</p>
+</div>
+<script>
+  const root = document.getElementById('calc')!;
+  const dose = Number(root.dataset.dose);
+  const variants = JSON.parse(root.dataset.variants!);
+  const input = root.querySelector<HTMLInputElement>('#litres')!;
+  const sel = root.querySelector<HTMLSelectElement>('#variant')!;
+  const chips = root.querySelectorAll<HTMLButtonElement>('.chip');
+  const fmt = (n: number, d = 1) => n.toLocaleString('th-TH', { maximumFractionDigits: d });
+  function render() {
+    const L = Math.max(0, Number(input.value) || 0);
+    const v = variants[Number(sel.value)];
+    const cc = L * dose;
+    const setMl = v.litresEach * 1000;
+    (root.querySelector('#outA') as HTMLOutputElement).value = fmt(cc);
+    (root.querySelector('#outB') as HTMLOutputElement).value = fmt(cc);
+    (root.querySelector('#outCost') as HTMLOutputElement).value = L ? fmt((cc / setMl) * v.price, 2) : '–';
+    (root.querySelector('#outTanks') as HTMLOutputElement).value = L ? fmt(Math.floor(setMl / cc), 0) : '–';
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(Number(c.dataset.l) === L)));
+  }
+  input.addEventListener('input', render);
+  sel.addEventListener('change', render);
+  chips.forEach((c) => c.addEventListener('click', () => { input.value = c.dataset.l!; render(); }));
+  render();
+</script>

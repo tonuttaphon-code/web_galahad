@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculator from '../components/Calculator.astro';
+import OrderButtons from '../components/OrderButtons.astro';
+import { SITE } from '../data/site';
+const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'เครื่องคำนวณปุ๋ย AB กาลาฮัด', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', url: `${SITE.url}/calculator/`, offers: { '@type': 'Offer', price: '0', priceCurrency: 'THB' } };
+---
+<Base title="เครื่องคำนวณปุ๋ย AB ไฮโดรโปนิกส์" description={`คำนวณปริมาณปุ๋ย A และ B ตามขนาดถัง อัตรา ${SITE.dosePerLitre} cc ต่อน้ำ 1 ลิตร พร้อมค่าปุ๋ยโดยประมาณ`} schema={[app]}>
+  <section class="section">
+    <div class="wrap" style="max-width:760px">
+      <h1>คำนวณปุ๋ย AB</h1>
+      <p>ใส่ปริมาณน้ำในถัง ระบบจะบอกว่าต้องใส่ปุ๋ย A และ B อย่างละกี่ cc และค่าปุ๋ยโดยประมาณ</p>
+      <Calculator />
+      <h2 style="margin-top:40px">ตารางอ้างอิงเร็ว</h2>
+      <table>
+        <thead><tr><th>น้ำ (ลิตร)</th><th>ปุ๋ย A (cc)</th><th>ปุ๋ย B (cc)</th></tr></thead>
+        <tbody>
+          {[10, 24, 50, 100, 200, 500, 1000].map((l) => <tr><td>{l.toLocaleString('th-TH')}</td><td>{(l * SITE.dosePerLitre).toLocaleString('th-TH')}</td><td>{(l * SITE.dosePerLitre).toLocaleString('th-TH')}</td></tr>)}
+        </tbody>
+      </table>
+      <div style="margin-top:32px"><OrderButtons /></div>
+    </div>
+  </section>
+</Base>

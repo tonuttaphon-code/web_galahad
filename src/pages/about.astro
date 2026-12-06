@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title="เกี่ยวกับกาลาฮัด" description="กาลาฮัด แบรนด์ปุ๋ยที่ทำเพื่อการปลูกพืชไร้ดินโดยเฉพาะ ไฮโดรโปนิกส์และวัสดุปลูก ผลิตในประเทศไทย">
+  <section class="section">
+    <div class="wrap grid g2" style="align-items:center">
+      <img src="/img/galahad-logo.webp" alt="โลโก้กาลาฮัด อัศวินถือดาบ" width="520" height="533" style="max-width:340px;margin:auto" />
+      <div>
+        <h1>กาลาฮัด ทำแต่ปุ๋ยพืชไร้ดิน</h1>
+        <p>เราเชื่อว่าการปลูกพืชไร้ดินต้องการปุ๋ยที่ออกแบบมาเพื่อมันโดยเฉพาะ กาลาฮัดจึงทำปุ๋ยสำหรับไฮโดรโปนิกส์และวัสดุปลูกเท่านั้น ไม่ทำปุ๋ยสำหรับดิน</p>
+        <p>ปุ๋ยทุกตัวผลิตในประเทศไทยและขึ้นทะเบียนกับกรมวิชาการเกษตร เลขที่ {SITE.registrations.join(' และ ')}</p>
+        <p>ตอนนี้มีปุ๋ย AB สูตรผักใบ และกำลังพัฒนาสูตร AB และปุ๋ยเม็ด/ผงสำหรับพืชผลอื่นๆ เช่น แตงกวา มะเขือเทศ สตรอว์เบอร์รี เมลอน แตงโม และมะเดื่อ</p>
+        <a class="btn btn-line" href={SITE.lineAddUrl}>คุยกับเราทาง LINE</a>
+      </div>
+    </div>
+  </section>
+</Base>

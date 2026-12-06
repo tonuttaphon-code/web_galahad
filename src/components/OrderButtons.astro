@@ -1,0 +1,10 @@
+---
+import { SITE, lineMessageUrl } from '../data/site';
+interface Props { text?: string }
+const { text = 'สนใจสั่งปุ๋ย AB กาลาฮัดครับ/ค่ะ' } = Astro.props;
+---
+<div class="btn-row">
+  <a class="btn btn-line" href={lineMessageUrl(text)} data-line-order>สั่งทาง LINE {SITE.lineId}</a>
+  <a class="btn btn-ghost" href={SITE.shopee} rel="noopener">Shopee</a>
+  <a class="btn btn-ghost" href={SITE.lazada} rel="noopener">Lazada</a>
+</div>

@@ -1,0 +1,125 @@
+---
+import { SITE } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  schema?: object[];
+}
+const { title, description = SITE.description, image = '/img/product-ab-bottles-pair-1l.webp', schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#org`,
+  name: 'Galahad (ปุ๋ยกาลาฮัด)',
+  alternateName: ['ปุ๋ยกาลาฮัด', 'Galahad fertilizer'],
+  url: SITE.url,
+  logo: `${SITE.url}/img/galahad-logo.webp`,
+  description: 'แบรนด์ปุ๋ยสำหรับการปลูกพืชไร้ดินโดยเฉพาะ (ไฮโดรโปนิกส์และวัสดุปลูก)',
+  sameAs: [SITE.facebook, SITE.shopee, SITE.lazada, SITE.lineAddUrl],
+  contactPoint: [{ '@type': 'ContactPoint', telephone: SITE.phoneIntl, contactType: 'sales', areaServed: 'TH', availableLanguage: ['th'] }],
+};
+const nav = [
+  { href: '/products/galahad-ab-leafy/', label: 'สินค้า' },
+  { href: '/calculator/', label: 'คำนวณปุ๋ย' },
+  { href: '/how-to-mix/', label: 'วิธีผสม' },
+  { href: '/crops/', label: 'พืชที่ใช้ได้' },
+  { href: '/faq/', label: 'คำถาม' },
+  { href: '/about/', label: 'เกี่ยวกับเรา' },
+];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="theme-color" content="#0E4A1F" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="th_TH" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(image, SITE.url).href} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify([org, ...schema])} />
+</head>
+<body>
+  <a class="skip" href="#main">ข้ามไปยังเนื้อหา</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a href="/" class="brand" aria-label="หน้าแรก ปุ๋ยกาลาฮัด">
+        <img src="/img/galahad-logo.webp" alt="" width="44" height="45" />
+        <span><b>กาลาฮัด</b><small>GALAHAD</small></span>
+      </a>
+      <nav class="nav" aria-label="เมนูหลัก">
+        {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+      <a class="btn btn-line btn-sm hide-sm" href={SITE.lineAddUrl} data-line-order>สั่งทาง LINE</a>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="f-brand">ปุ๋ยกาลาฮัด <span>Galahad</span></p>
+        <p>ปุ๋ยสำหรับการปลูกพืชไร้ดินเท่านั้น ไฮโดรโปนิกส์และวัสดุปลูก</p>
+        <p class="small">ทะเบียนกรมวิชาการเกษตร {SITE.registrations.join(' · ')}</p>
+      </div>
+      <div>
+        <p class="f-h">สั่งซื้อ / สอบถาม</p>
+        <ul class="f-links">
+          <li><a href={SITE.lineAddUrl}>LINE {SITE.lineId}</a></li>
+          <li><a href={`tel:${SITE.phoneIntl}`}>โทร {SITE.phone}</a></li>
+          <li><a href={SITE.facebook} rel="noopener">Facebook</a></li>
+          <li><a href={SITE.shopee} rel="noopener">Shopee</a> · <a href={SITE.lazada} rel="noopener">Lazada</a></li>
+        </ul>
+      </div>
+      <div class="f-qr">
+        <img src="/img/qr-line-galahad.svg" alt="QR code แอดไลน์ @galahad" width="120" height="120" loading="lazy" />
+        <p class="small">สแกนแอดไลน์ {SITE.lineId}</p>
+      </div>
+    </div>
+    <div class="wrap small f-bottom">© {new Date().getFullYear()} Galahad · <a href="/privacy/">นโยบายความเป็นส่วนตัว</a></div>
+  </footer>
+
+  <div class="mobile-bar" aria-hidden="false">
+    <a class="btn btn-line" href={SITE.lineAddUrl} data-line-order>สั่งทาง LINE</a>
+    <a class="btn btn-ghost" href="/calculator/">คำนวณปุ๋ย</a>
+  </div>
+
+  <script>
+    // ทำงานได้ทั้งเว็บปกติและใน LINE (LIFF) จากโค้ดชุดเดียว
+    const LIFF_ID = import.meta.env.PUBLIC_LIFF_ID as string | undefined;
+    const inLine = /\bLine\//i.test(navigator.userAgent);
+    if (inLine) document.documentElement.classList.add('in-line');
+    if (LIFF_ID && inLine) {
+      const s = document.createElement('script');
+      s.src = 'https://static.line-scdn.net/liff/edge/versions/2.32.0/sdk.js';
+      s.onload = async () => {
+        const liff = (window as any).liff;
+        try {
+          await liff.init({ liffId: LIFF_ID });
+          if (liff.isInClient()) document.documentElement.classList.add('in-liff');
+        } catch (e) { console.warn('LIFF init failed', e); }
+      };
+      document.head.appendChild(s);
+    }
+  </script>
+</body>
+</html>
