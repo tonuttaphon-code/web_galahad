@@ -35,7 +35,8 @@ export const PRODUCT = {
   slug: 'galahad-ab-leafy',
   name: 'ปุ๋ย AB กาลาฮัด สูตรผักใบ (MT A + MT B)',
   shortName: 'ปุ๋ย AB สูตรผักใบ',
-  image: '/img/product-ab-bottles-pair-1l.webp',
+  image: '/img/galahad-ab-pair-v2.webp',
+  imagePng: '/img/galahad-ab-pair-v2.png',
   summary:
     'ปุ๋ยน้ำเข้มข้น 2 ขวด A และ B สำหรับปลูกผักใบแบบไฮโดรโปนิกส์ ใช้อย่างละ 0.7 cc ต่อน้ำ 1 ลิตร ละลายใส ตวงง่าย ไม่ต้องชั่งหรือละลายผงเอง',
   variants: [

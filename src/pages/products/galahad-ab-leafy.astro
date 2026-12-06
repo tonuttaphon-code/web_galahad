@@ -9,7 +9,7 @@ const schema = [{
   '@id': `${url}#product`,
   name: PRODUCT.name,
   description: PRODUCT.summary,
-  image: [`${SITE.url}${PRODUCT.image}`, `${SITE.url}/img/product-bottle-a.webp`, `${SITE.url}/img/product-bottle-b.webp`],
+  image: [`${SITE.url}${PRODUCT.imagePng}`, `${SITE.url}/img/og-galahad-ab.jpg`],
   brand: { '@type': 'Brand', name: 'Galahad' },
   category: 'Hydroponic nutrient / ปุ๋ยไฮโดรโปนิกส์',
   additionalProperty: [
@@ -34,11 +34,7 @@ const schema = [{
   <section class="section">
     <div class="wrap grid g2" style="align-items:start">
       <div>
-        <img src={PRODUCT.image} alt="ปุ๋ย AB กาลาฮัด ขวด MT A และ MT B" width="760" height="688" />
-        <div class="grid g2" style="margin-top:12px;grid-template-columns:1fr 1fr">
-          <img src="/img/product-bottle-a.webp" alt="ปุ๋ย MT A" width="380" height="677" style="margin:auto;max-height:300px;width:auto" loading="lazy" />
-          <img src="/img/product-bottle-b.webp" alt="ปุ๋ย MT B" width="385" height="688" style="margin:auto;max-height:300px;width:auto" loading="lazy" />
-        </div>
+        <picture><source srcset={PRODUCT.image} type="image/webp" /><img src={PRODUCT.imagePng} alt="ปุ๋ย AB กาลาฮัด ขวด MT A และ MT B" width="760" height="688" /></picture>
       </div>
       <div>
         <span class="tag">ไฮโดรโปนิกส์</span> <span class="tag">ผักใบ</span>
