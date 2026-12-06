@@ -7,8 +7,8 @@
 :is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]){
   --r:var(--card-r);
 }
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .mascot{display:none}
-:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .mark{display:block;color:var(--primary)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .mascot{display:block;height:52px;width:auto}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .mark{display:none}
 :is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .hero::after,
 :is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) .hero .wave{display:none}
 :is([data-theme=pro],[data-theme=lab],[data-theme=heritage],[data-theme=field],[data-theme=harvest],[data-theme=terra]) body{background:var(--bg);color:var(--text);font-family:var(--body)}
@@ -165,7 +165,8 @@
 [data-theme=field] .hero h1{color:#fff} [data-theme=field] .hero h1 em{color:#FFB067;font-weight:600}
 [data-theme=field] .hero p.lead{color:#D6E6DA} [data-theme=field] .hero-eyebrow{color:#FFB067}
 [data-theme=field] .hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4)}
-[data-theme=field] .hero-visual{background:#fff;border-radius:16px;padding:18px;position:relative}
+[data-theme=field] .hero-visual{position:relative}
+[data-theme=field] .hero-img{filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
 [data-theme=field] .proof{border-bottom:3px solid #F07C1E}
 [data-theme=field] .feature .ico img{filter:invert(45%) sepia(90%) saturate(1500%) hue-rotate(350deg) brightness(95%)}
 [data-theme=field] .cta-box .btn-line{background:#F07C1E;border-color:#F07C1E}
