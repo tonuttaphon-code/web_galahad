@@ -218,3 +218,4 @@
 [data-theme=terra] .proof{background:#F8F5EF}
 [data-theme=terra] .proof-grid .num{color:#C8551E}
 [data-theme=terra] .cta-box .btn-line{background:#C8551E;border-color:#C8551E}
+[data-theme] .site-footer a{color:#fff;text-decoration-color:rgba(255,255,255,.35)}

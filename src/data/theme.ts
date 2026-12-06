@@ -1,1 +1,1 @@
-export const THEME: string = 'field';
+export const THEME = 'field';
