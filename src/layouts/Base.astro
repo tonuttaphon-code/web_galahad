@@ -10,7 +10,7 @@ interface Props {
   image?: string;
   schema?: object[];
 }
-const { title, description = SITE.description, image = '/img/og-galahad-ab.jpg', schema = [] } = Astro.props;
+const { title, description = SITE.description, image = '/img/og-galahad-ab-v2.jpg', schema = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const fullTitle = title === SITE.name ? title : `${title} | ${SITE.name}`;
 const org = {

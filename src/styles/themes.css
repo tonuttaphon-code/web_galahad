@@ -220,3 +220,9 @@
 [data-theme=terra] .proof-grid .num{color:#C8551E}
 [data-theme=terra] .cta-box .btn-line{background:#C8551E;border-color:#C8551E}
 [data-theme] .site-footer a{color:#fff;text-decoration-color:rgba(255,255,255,.35)}
+
+/* Field: photo backgrounds (Dec 2026) */
+[data-theme=field] .hero{background:linear-gradient(90deg,rgba(9,52,30,.94) 0%,rgba(12,70,40,.82) 42%,rgba(12,70,40,.30) 100%),url(/img/bg-hero-v1.jpg) center/cover no-repeat;background:linear-gradient(90deg,rgba(9,52,30,.94) 0%,rgba(12,70,40,.82) 42%,rgba(12,70,40,.30) 100%),image-set(url(/img/bg-hero-v1.webp) type("image/webp"),url(/img/bg-hero-v1.jpg) type("image/jpeg")) center/cover no-repeat}
+@media (max-width:760px){[data-theme=field] .hero{background:linear-gradient(180deg,rgba(9,52,30,.95) 0%,rgba(12,70,40,.85) 50%,rgba(12,70,40,.45) 100%),url(/img/bg-hero-m-v1.jpg) center bottom/cover no-repeat;background:linear-gradient(180deg,rgba(9,52,30,.95) 0%,rgba(12,70,40,.85) 50%,rgba(12,70,40,.45) 100%),image-set(url(/img/bg-hero-m-v1.webp) type("image/webp"),url(/img/bg-hero-m-v1.jpg) type("image/jpeg")) center bottom/cover no-repeat}}
+[data-theme=field] .cta-box{background:linear-gradient(90deg,rgba(9,52,30,.93) 0%,rgba(12,70,40,.80) 55%,rgba(12,70,40,.55) 100%),url(/img/bg-wholesale-v1.jpg) center/cover no-repeat;background:linear-gradient(90deg,rgba(9,52,30,.93) 0%,rgba(12,70,40,.80) 55%,rgba(12,70,40,.55) 100%),image-set(url(/img/bg-wholesale-v1.webp) type("image/webp"),url(/img/bg-wholesale-v1.jpg) type("image/jpeg")) center/cover no-repeat;padding:44px 36px}
+[data-theme=field] .photo{max-height:480px;box-shadow:0 12px 30px rgba(0,0,0,.12)}

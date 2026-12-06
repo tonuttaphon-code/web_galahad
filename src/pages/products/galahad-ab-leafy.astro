@@ -9,7 +9,7 @@ const schema = [{
   '@id': `${url}#product`,
   name: PRODUCT.name,
   description: PRODUCT.summary,
-  image: [`${SITE.url}${PRODUCT.imagePng}`, `${SITE.url}/img/og-galahad-ab.jpg`],
+  image: [`${SITE.url}${PRODUCT.imagePng}`, `${SITE.url}/img/product-scene-v1.jpg`],
   brand: { '@type': 'Brand', name: 'Galahad' },
   category: 'Hydroponic nutrient / ปุ๋ยไฮโดรโปนิกส์',
   additionalProperty: [
@@ -34,7 +34,7 @@ const schema = [{
   <section class="section">
     <div class="wrap grid g2" style="align-items:start">
       <div>
-        <picture><source srcset={PRODUCT.image} type="image/webp" /><img src={PRODUCT.imagePng} alt="ปุ๋ย AB กาลาฮัด ขวด MT A และ MT B" width="760" height="688" /></picture>
+        <picture><source srcset="/img/product-scene-v1.webp" type="image/webp" /><img src="/img/product-scene-v1.jpg" alt="ปุ๋ย AB กาลาฮัด ขวด MT A และ MT B ในโรงเรือนไฮโดรโปนิกส์" width="1536" height="1024" style="border-radius:var(--card-r)" /></picture>
       </div>
       <div>
         <span class="tag">ไฮโดรโปนิกส์</span> <span class="tag">ผักใบ</span>
