@@ -1,4 +1,4 @@
-# ยินดีให้ทั้งเครื่องมือค้นหาและ AI อ่านเว็บนี้
+# Search engines and AI assistants are welcome to read this site.
 User-agent: *
 Allow: /
 
