@@ -1,82 +1,91 @@
 ---
 import Base from '../layouts/Base.astro';
 import OrderButtons from '../components/OrderButtons.astro';
-import { SITE, PRODUCT, CROPS, waterPerSet, costPerLitre } from '../data/site';
+import { SITE, PRODUCT, CROPS, waterPerSet, costPerLitre, lineMessageUrl } from '../data/site';
 const v1 = PRODUCT.variants[0];
+const v5 = PRODUCT.variants[2];
 const site = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, inLanguage: 'th', publisher: { '@id': `${SITE.url}/#org` } };
+const pillars = [
+  { icon: 'tag', t: 'คุ้มค่าต่อรอบปลูก', d: `ชุด 5 ลิตรตกค่าปุ๋ยประมาณ ${costPerLitre(v5).toFixed(2)} บาทต่อน้ำ 1 ลิตร ขวดเล็ก ค่าขนส่งต่ำ` },
+  { icon: 'droplet', t: 'ผสมเร็ว ลดเวลางาน', d: `ตวง A และ B อย่างละ ${SITE.dosePerLitre} cc ต่อลิตรแล้วเทได้ทันที ไม่ต้องชั่งหรือละลายผง` },
+  { icon: 'layers', t: 'ละลายใส เสถียร', d: 'ปุ๋ยน้ำแยก A/B ละลายหมด ไม่ตกตะกอน ไม่อุดตันระบบ NFT และหัวน้ำหยด' },
+  { icon: 'shield', t: 'มีทะเบียน ตรวจสอบได้', d: `ขึ้นทะเบียนกรมวิชาการเกษตร ${SITE.registrations.join(' และ ')}` },
+];
 ---
-<Base title={SITE.name} schema={[site]}>
+<Base title={SITE.name} description="ปุ๋ยกาลาฮัด ปุ๋ย AB สำหรับฟาร์มและธุรกิจปลูกพืชไร้ดิน คุ้มค่า ผสมเร็ว ละลายใส เสถียร มีทะเบียนกรมวิชาการเกษตร" schema={[site]}>
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <ul class="pills">
-          <li class="pill y">ไร้ดินเท่านั้น</li>
-          <li class="pill">ไฮโดรโปนิกส์</li>
-          <li class="pill">วัสดุปลูก</li>
-        </ul>
-        <h1>ปุ๋ยกาลาฮัด<br /><em>ทำมาเพื่อปลูกพืชไร้ดิน</em></h1>
-        <p class="lead">ปุ๋ย AB สูตรผักใบ ใช้ A และ B อย่างละแค่ {SITE.dosePerLitre} cc ต่อน้ำ 1 ลิตร ละลายใส ตวงแล้วเทได้ทันที ไม่ต้องชั่งหรือละลายผงเอง</p>
-        <OrderButtons />
-        <p class="small" style="color:#CFE3C2;margin-top:16px">มีทะเบียนกรมวิชาการเกษตร {SITE.registrations.join(' · ')}</p>
+        <p class="eyebrow hero-eyebrow">ปุ๋ยสำหรับการปลูกพืชไร้ดินโดยเฉพาะ</p>
+        <h1>ปุ๋ย AB สำหรับฟาร์มไร้ดิน<br /><em>คุ้มค่า ผสมเร็ว ผลผลิตสม่ำเสมอ</em></h1>
+        <p class="lead">กาลาฮัดออกแบบมาเพื่อฟาร์มไฮโดรโปนิกส์และวัสดุปลูก ใช้แค่ {SITE.dosePerLitre} cc ต่อลิตร ละลายใสทุกครั้ง ช่วยให้ทีมผสมปุ๋ยได้เร็วขึ้นและคุมต้นทุนได้แม่นยำ</p>
+        <div class="btn-row">
+          <a class="btn btn-line" href={lineMessageUrl('สนใจปุ๋ยกาลาฮัดสำหรับฟาร์ม ขอใบเสนอราคา')} data-line-order>ขอใบเสนอราคาทาง LINE</a>
+          <a class="btn btn-ghost" href="/calculator/">คำนวณต้นทุนปุ๋ย</a>
+        </div>
       </div>
-      <img class="hero-img" src={PRODUCT.image} alt="ปุ๋ย AB กาลาฮัด ขวด MT A และ MT B" width="760" height="688" fetchpriority="high" />
+      <div class="hero-visual"><img class="hero-img" src={PRODUCT.image} alt="ปุ๋ย AB กาลาฮัด ขวด MT A และ MT B" width="760" height="688" fetchpriority="high" /></div>
     </div>
     <div class="wave" aria-hidden="true"></div>
   </section>
 
-  <section class="section">
-    <div class="wrap grid g3">
-      <a class="tile" href="/calculator/"><span class="ico"><img src="/icons/calc.svg" alt="" /></span><b>คำนวณปุ๋ย</b><span>ใส่จำนวนลิตร รู้ทันทีว่าต้องใส่ A และ B กี่ cc</span></a>
-      <a class="tile" href="/how-to-mix/"><span class="ico"><img src="/icons/flask.svg" alt="" /></span><b>วิธีผสม</b><span>4 ขั้นตอนง่ายๆ และข้อห้ามที่ต้องรู้</span></a>
-      <a class="tile" href={`/products/${PRODUCT.slug}/`}><span class="ico"><img src="/icons/tag.svg" alt="" /></span><b>ราคาและขนาด</b><span>เริ่มต้น {v1.price} บาท ต่อชุด A+B</span></a>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="wrap grid g2" style="align-items:center">
-      <div>
-        <p class="eyebrow">คุ้มค่าแค่ไหน</p>
-        <h2>ชุดเดียว ผสมน้ำได้ประมาณ {waterPerSet(v1).toLocaleString('th-TH')} ลิตร</h2>
-        <p>ปุ๋ยเข้มข้น ใช้น้อย ขวดเล็ก ค่าขนส่งต่ำ ชุด 1 ลิตรตกค่าปุ๋ยประมาณ {costPerLitre(v1).toFixed(2)} บาทต่อน้ำ 1 ลิตร กล่องโฟม 24 ลิตรใช้ปุ๋ยอย่างละไม่ถึง 17 cc</p>
-        <a class="btn btn-primary" href="/calculator/">ลองคำนวณกับถังของคุณ</a>
-      </div>
-      <div class="grid" style="grid-template-columns:1fr 1fr">
-        <div class="card"><div class="stat">{SITE.dosePerLitre} cc</div><p class="small">A และ B อย่างละเท่านี้ ต่อน้ำ 1 ลิตร</p></div>
-        <div class="card"><div class="stat" style="font-size:clamp(24px,4vw,38px)">{SITE.phRange}</div><p class="small">ช่วง pH ที่แนะนำ</p></div>
-        <div class="card"><div class="stat">2</div><p class="small">ขวด A + B แยกกัน ละลายใส</p></div>
-        <div class="card"><div class="stat">2</div><p class="small">เลขทะเบียนกรมวิชาการเกษตร</p></div>
-      </div>
+  <section class="proof">
+    <div class="wrap proof-grid">
+      <div><b class="num">{SITE.dosePerLitre} cc</b><span>A และ B ต่อน้ำ 1 ลิตร</span></div>
+      <div><b class="num">{waterPerSet(v5).toLocaleString('th-TH')} L</b><span>น้ำปุ๋ยต่อชุด 5 ลิตร</span></div>
+      <div><b class="num">{SITE.phRange}</b><span>ช่วง pH ที่แนะนำ</span></div>
+      <div><b class="num">2</b><span>ทะเบียนกรมวิชาการเกษตร</span></div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">ใช้กับพืชอะไรได้</p>
-      <h2>สูตรผักใบ สำหรับระบบไร้ดิน</h2>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:20px 0">
-        {CROPS.map((c) => <div class="card" style="text-align:center"><img src={c.img} alt="" width="80" height="80" style="margin:auto" loading="lazy" /><b style="font-family:var(--head)">{c.name}</b><div class="small">{c.en}</div></div>)}
+      <p class="eyebrow">ทำไมฟาร์มเลือกกาลาฮัด</p>
+      <h2>ออกแบบเพื่อการทำงานจริงในฟาร์ม</h2>
+      <div class="grid g4" style="margin-top:24px">
+        {pillars.map((p) => <div class="card feature"><span class="ico"><img src={`/icons/${p.icon}.svg`} alt="" width="24" height="24" /></span><h3>{p.t}</h3><p>{p.d}</p></div>)}
       </div>
-      <p>ใช้ได้ทั้งกล่องโฟม ระบบราง NFT และ Ebb &amp; Flow <a href="/crops/">ดูรายละเอียด</a></p>
     </div>
   </section>
 
   <section class="section alt">
     <div class="wrap grid g2" style="align-items:center">
-      <img src="/img/booth-kale-plant.webp" alt="ผักเคลปลูกระบบไฮโดรโปนิกส์ด้วยปุ๋ยกาลาฮัด" width="254" height="361" loading="lazy" style="margin:auto;border-radius:18px" />
       <div>
-        <p class="eyebrow">ทำไมต้องกาลาฮัด</p>
-        <h2>แบรนด์ที่ทำแต่ปุ๋ยพืชไร้ดิน</h2>
-        <p>กาลาฮัดตั้งใจทำปุ๋ยสำหรับการปลูกพืชไร้ดินเท่านั้น ทั้งไฮโดรโปนิกส์และวัสดุปลูก ตอนนี้มีปุ๋ย AB สูตรผักใบ และกำลังพัฒนาสูตรสำหรับพืชผล เช่น แตงกวา มะเขือเทศ สตรอว์เบอร์รี เมลอน และมะเดื่อ</p>
-        <a class="btn btn-ghost" href="/about/">รู้จักกาลาฮัด</a>
+        <p class="eyebrow">สินค้า</p>
+        <h2>{PRODUCT.name}</h2>
+        <p>{PRODUCT.summary}</p>
+        <table class="price-table">
+          <thead><tr><th>ขนาด</th><th>น้ำปุ๋ยที่ได้</th><th>ราคา</th></tr></thead>
+          <tbody>{PRODUCT.variants.map((v) => <tr><td>{v.name}</td><td>≈ {waterPerSet(v).toLocaleString('th-TH')} L</td><td><b>฿{v.price.toLocaleString('th-TH')}</b></td></tr>)}</tbody>
+        </table>
+        <div class="btn-row" style="margin-top:20px">
+          <a class="btn btn-primary" href={`/products/${PRODUCT.slug}/`}>ดูรายละเอียดสินค้า</a>
+          <a class="btn btn-ghost" href={SITE.shopee} rel="noopener">Shopee</a>
+          <a class="btn btn-ghost" href={SITE.lazada} rel="noopener">Lazada</a>
+        </div>
       </div>
+      <img src="/img/booth-kale-plant.webp" alt="ผักเคลปลูกระบบไฮโดรโปนิกส์ด้วยปุ๋ยกาลาฮัด" width="254" height="361" loading="lazy" class="photo" />
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap card" style="text-align:center;border:3px solid var(--forest)">
-      <h2>สั่งง่ายที่สุดทาง LINE</h2>
-      <p>แอดไลน์ {SITE.lineId} สอบถามสูตร ปรึกษาการปลูก และสั่งซื้อได้ในแชตเดียว</p>
-      <div style="display:flex;justify-content:center"><OrderButtons /></div>
+    <div class="wrap">
+      <p class="eyebrow">การใช้งาน</p>
+      <h2>รองรับผักใบและระบบปลูกหลัก</h2>
+      <div class="crop-row">
+        {CROPS.map((c) => <div class="crop"><img src={c.img} alt="" width="56" height="56" loading="lazy" /><b>{c.name}</b><span>{c.en}</span></div>)}
+      </div>
+      <p class="small" style="margin-top:16px">ใช้ได้กับกล่องโฟม ราง NFT และ Ebb &amp; Flow · สูตรพืชผล เช่น แตงกวา มะเขือเทศ สตรอว์เบอร์รี เมลอน กำลังพัฒนา</p>
+    </div>
+  </section>
+
+  <section class="section cta">
+    <div class="wrap cta-box">
+      <div>
+        <h2>สำหรับฟาร์มและผู้ค้าส่ง</h2>
+        <p>สั่งปริมาณมาก ขอราคาฟาร์ม หรือปรึกษาสูตรกับทีมงาน ติดต่อผ่าน LINE {SITE.lineId} หรือโทร {SITE.phone}</p>
+      </div>
+      <OrderButtons text="สนใจสั่งปุ๋ยกาลาฮัดจำนวนมากสำหรับฟาร์ม" />
     </div>
   </section>
 </Base>

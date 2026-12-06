@@ -1,6 +1,8 @@
 ---
 import { SITE } from '../data/site';
 import '../styles/global.css';
+import '../styles/themes.css';
+import { THEME } from '../data/theme';
 
 interface Props {
   title: string;
@@ -34,7 +36,7 @@ const nav = [
 const path = Astro.url.pathname;
 ---
 <!doctype html>
-<html lang="th">
+<html lang="th" data-theme={THEME}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -54,7 +56,10 @@ const path = Astro.url.pathname;
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700;800&family=Sarabun:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;700;800&family=Sarabun:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+Thai:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script is:inline>
+    (function(){var q=new URLSearchParams(location.search).get('theme');if(/workers\.dev$|localhost/.test(location.hostname)){var t=q||localStorage.getItem('glh-theme');if(t){document.documentElement.dataset.theme=t;localStorage.setItem('glh-theme',t);}}})();
+  </script>
   <script type="application/ld+json" set:html={JSON.stringify([org, ...schema])} />
 </head>
 <body>
@@ -62,7 +67,8 @@ const path = Astro.url.pathname;
   <header class="site-header">
     <div class="wrap header-row">
       <a href="/" class="brand" aria-label="หน้าแรก ปุ๋ยกาลาฮัด">
-        <img src="/img/galahad-logo.webp" alt="" width="44" height="45" />
+        <img class="mascot" src="/img/galahad-logo.webp" alt="" width="44" height="45" />
+        <svg class="mark" viewBox="0 0 32 36" width="30" height="34" aria-hidden="true"><path d="M16 1 30 6v11c0 9-6 15-14 18C8 32 2 26 2 17V6z" fill="currentColor"/><path d="M21.5 13.5A6.5 6.5 0 1 0 22 20h-5.5" fill="none" stroke="var(--mark-ink,#fff)" stroke-width="2.6" stroke-linecap="round"/></svg>
         <span><b>กาลาฮัด</b><small>GALAHAD</small></span>
       </a>
       <nav class="nav" aria-label="เมนูหลัก">
@@ -103,6 +109,18 @@ const path = Astro.url.pathname;
     <a class="btn btn-ghost" href="/calculator/">คำนวณปุ๋ย</a>
   </div>
 
+  <div class="theme-switch" hidden>
+    <span>แบบ:</span>
+    <button type="button" data-t="pro">A ทางการ</button>
+    <button type="button" data-t="lab">B เทคนิค</button>
+    <button type="button" data-t="heritage">C พรีเมียม</button>
+    <button type="button" data-t="classic">เดิม</button>
+  </div>
+  <script is:inline>
+    (function(){if(!/workers\.dev$|localhost/.test(location.hostname))return;var w=document.querySelector('.theme-switch');w.hidden=false;
+    function mark(){w.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===document.documentElement.dataset.theme))})}
+    w.addEventListener('click',function(e){var t=e.target.dataset&&e.target.dataset.t;if(!t)return;document.documentElement.dataset.theme=t;localStorage.setItem('glh-theme',t);mark()});mark();})();
+  </script>
   <script>
     // ทำงานได้ทั้งเว็บปกติและใน LINE (LIFF) จากโค้ดชุดเดียว
     const LIFF_ID = import.meta.env.PUBLIC_LIFF_ID as string | undefined;

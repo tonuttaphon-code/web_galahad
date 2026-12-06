@@ -1,0 +1,147 @@
+/* =========================================================
+   ธีมทางการ 3 แบบ: pro (A), lab (B), heritage (C)
+   ใช้ร่วมกับ global.css  ธีม classic = ดีไซน์เดิม
+   ========================================================= */
+
+/* ---------- ส่วนที่ทั้ง 3 ธีมใช้ร่วมกัน: ตัดความเป็นการ์ตูนออก ---------- */
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]){
+  --r:var(--card-r);
+}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .mascot{display:none}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .mark{display:block;color:var(--primary)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .hero::after,
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .hero .wave{display:none}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) body{background:var(--bg);color:var(--text);font-family:var(--body)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) :is(h1,h2,h3){color:var(--heading);font-family:var(--head)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) h1{font-weight:700;letter-spacing:-.01em}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) h2{font-weight:600}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) a{color:var(--primary)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .small{color:var(--muted)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .eyebrow{color:var(--accent-text);font:600 13px var(--body);letter-spacing:.14em}
+/* ปุ่ม: แบน เรียบ */
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn{border:1px solid transparent;box-shadow:none;border-radius:var(--btn-r);font:600 16px/1 var(--body);min-height:48px;padding:14px 22px;transition:background .15s,border-color .15s,transform .15s}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn::after{content:'→';font-size:1em}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn:active{transform:none;box-shadow:none}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn-primary{background:var(--primary);color:var(--on-primary)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn-primary:hover{background:var(--primary-2)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn-line{background:var(--cta);color:var(--on-cta);border-color:var(--cta)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn-line:hover{filter:brightness(1.08)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn-ghost{background:transparent;color:var(--heading);border-color:var(--line-c)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn-ghost:hover{border-color:var(--heading)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .btn-sm{min-height:40px;padding:10px 16px;font-size:15px}
+/* การ์ด ไทล์ ตาราง */
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) :is(.card,.tile,.variant,.crop,.steps li,details){background:var(--surface);border:1px solid var(--line-c);border-radius:var(--card-r);box-shadow:none}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .section.alt{background:var(--bg-alt)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .section.alt .card{background:var(--surface)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .tile:hover{transform:none;border-color:var(--primary)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .tile b{color:var(--heading);font-family:var(--head)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) :is(.tile .ico,.feature .ico){background:var(--icon-bg);border-radius:calc(var(--card-r) - 2px)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .feature .ico img,
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .tile .ico img{filter:var(--icon-filter)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) table{background:var(--surface);border:1px solid var(--line-c);border-radius:var(--card-r)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) :is(th,td){border-bottom:1px solid var(--line-c)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) th{background:var(--th-bg);color:var(--th-ink);font-family:var(--body);font-weight:600;font-size:14px;letter-spacing:.02em}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .steps li::before{background:var(--primary);color:var(--on-primary);border-radius:var(--btn-r);font-family:var(--num)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) summary{color:var(--heading);font-family:var(--head);font-weight:600}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) :is(.stat,.proof-grid .num,.variant .price,.calc-out output){font-family:var(--num);font-weight:600;color:var(--heading)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .tag{background:var(--icon-bg);color:var(--heading);border-radius:var(--btn-r)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .notice{background:var(--bg-alt);border-left-color:var(--accent)}
+/* header / proof / cta / footer */
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .site-header{background:var(--header-bg);border-bottom:1px solid var(--line-c)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .brand b{color:var(--heading);font-family:var(--head);font-weight:700}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .brand small{color:var(--accent-text);font-family:var(--body)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .nav a{font:500 15px var(--body);color:var(--text);border-radius:var(--btn-r)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .nav a:hover,
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .nav a[aria-current]{background:var(--icon-bg);color:var(--heading)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .proof{background:var(--surface);border-color:var(--line-c)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .proof-grid div{border-color:var(--line-c)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .proof-grid span{color:var(--muted)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .cta-box{background:var(--cta-bg);border:0;border-radius:var(--card-r);color:var(--cta-ink)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .cta-box h2{color:var(--cta-ink)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .cta-box .btn-ghost{color:var(--cta-ink);border-color:rgba(255,255,255,.35)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .site-footer{background:var(--footer-bg);color:var(--footer-ink)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .f-brand{font-family:var(--head);font-weight:700}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .f-brand span,
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .f-h{color:var(--accent);font-family:var(--body)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .mobile-bar{background:var(--header-bg);border-color:var(--line-c)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .photo{border-radius:var(--card-r)}
+/* เครื่องคำนวณ */
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .calc{background:var(--surface);color:var(--text);border:1px solid var(--line-c);box-shadow:none;border-radius:var(--card-r)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .calc label{font-family:var(--head);color:var(--heading);font-weight:600}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .calc-input input,
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .calc select{border:1px solid var(--line-c);border-radius:var(--btn-r);font-family:var(--num);color:var(--heading);background:var(--bg)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .chip{border:1px solid var(--line-c);box-shadow:none;background:var(--bg);color:var(--text);border-radius:var(--btn-r);font-family:var(--body)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .chip[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) .calc-out div{background:var(--bg-alt);border-radius:calc(var(--card-r) - 2px)}
+:is([data-theme=pro],[data-theme=lab],[data-theme=heritage]) #calc-note{color:var(--muted)!important}
+
+/* =========================================================
+   A · PRO — "Agronomy Pro" ขาวสะอาด เขียวเข้ม แบบบริษัทปุ๋ยระดับสากล
+   ========================================================= */
+[data-theme=pro]{
+  --bg:#FFFFFF; --bg-alt:#F4F6F3; --surface:#FFFFFF; --line-c:#DFE5DD;
+  --text:#24302A; --muted:#5E6B63; --heading:#0B3D24;
+  --primary:#0B4D2C; --primary-2:#0E5E37; --on-primary:#fff;
+  --accent:#6FA83A; --accent-text:#4E8A22; --icon-bg:#EAF2E4; --icon-filter:none;
+  --cta:#0B4D2C; --on-cta:#fff; --cta-bg:#0B3D24; --cta-ink:#fff;
+  --th-bg:#F4F6F3; --th-ink:#0B3D24; --header-bg:rgba(255,255,255,.95);
+  --footer-bg:#0A2A1A; --footer-ink:#C8D6CC;
+  --head:'IBM Plex Sans Thai',sans-serif; --body:'IBM Plex Sans Thai',sans-serif; --num:'IBM Plex Sans Thai',sans-serif;
+  --card-r:10px; --btn-r:8px;
+}
+[data-theme=pro] .hero{background:linear-gradient(180deg,#F4F6F3,#fff);color:var(--text);padding:64px 0 56px}
+[data-theme=pro] .hero h1{color:var(--heading)} [data-theme=pro] .hero h1 em{color:var(--accent-text);font-weight:600}
+[data-theme=pro] .hero p.lead{color:var(--muted)} [data-theme=pro] .hero-eyebrow{color:var(--accent-text)}
+[data-theme=pro] .hero-visual{background:#fff;border:1px solid var(--line-c);border-radius:16px;padding:20px}
+[data-theme=pro] .hero-img{filter:none}
+
+/* =========================================================
+   B · LAB — "Precision Lab" โทนเข้ม เทคนิค ตัวเลขชัด แบบ agri-tech
+   ========================================================= */
+[data-theme=lab]{
+  --bg:#0D1411; --bg-alt:#111A16; --surface:#141F1A; --line-c:#24332C;
+  --text:#D5E0D9; --muted:#A7B7AE; --heading:#F1F6F2;
+  --primary:#B7E45A; --primary-2:#C9EE7D; --on-primary:#0D1411;
+  --accent:#B7E45A; --accent-text:#B7E45A; --icon-bg:#1B2A23; --icon-filter:invert(88%) sepia(30%) saturate(700%) hue-rotate(30deg);
+  --cta:#B7E45A; --on-cta:#0D1411; --cta-bg:linear-gradient(120deg,#14261C,#1C3A27); --cta-ink:#F1F6F2;
+  --th-bg:#111A16; --th-ink:#B7E45A; --header-bg:rgba(13,20,17,.92);
+  --footer-bg:#080D0B; --footer-ink:#8FA198;
+  --head:'IBM Plex Sans Thai',sans-serif; --body:'IBM Plex Sans Thai',sans-serif; --num:'IBM Plex Mono','IBM Plex Sans Thai',monospace;
+  --card-r:6px; --btn-r:4px; --mark-ink:#0D1411;
+}
+[data-theme=lab] .hero{background:
+  linear-gradient(rgba(183,228,90,.06) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,rgba(183,228,90,.06) 1px,transparent 1px) 0 0/40px 40px,
+  radial-gradient(circle at 75% 40%,#1B3A26,#0D1411 65%);padding:72px 0 64px}
+[data-theme=lab] .hero h1 em{color:var(--primary);font-weight:600}
+[data-theme=lab] .hero p.lead{color:var(--muted)} [data-theme=lab] .hero-eyebrow{color:var(--primary)}
+[data-theme=lab] .hero .btn-ghost{color:#fff;border-color:#3A4D43}
+[data-theme=lab] table{color:var(--text)}
+[data-theme=lab] .photo{filter:saturate(.9) brightness(.95)}
+[data-theme=lab] .crop img{background:#E9EFE9;border-radius:50%;padding:6px}
+[data-theme=lab] .f-qr img{background:#fff}
+
+/* =========================================================
+   C · HERITAGE — "Premium Heritage" ครีม เขียวลึก ทอง ตัวหัวเซอริฟ
+   ========================================================= */
+[data-theme=heritage]{
+  --bg:#F7F4EC; --bg-alt:#EFEADD; --surface:#FFFDF8; --line-c:#E0D8C4;
+  --text:#2A2B24; --muted:#6B6858; --heading:#13352A;
+  --primary:#13352A; --primary-2:#1C4A3B; --on-primary:#F7F4EC;
+  --accent:#B08D3C; --accent-text:#8E6F27; --icon-bg:#F0E8D4; --icon-filter:none;
+  --cta:#13352A; --on-cta:#F7F4EC; --cta-bg:#13352A; --cta-ink:#F7F4EC;
+  --th-bg:#13352A; --th-ink:#F0E2BC; --header-bg:rgba(247,244,236,.95);
+  --footer-bg:#0F2A21; --footer-ink:#CFC8B2;
+  --head:'Noto Serif Thai',serif; --body:'IBM Plex Sans Thai',sans-serif; --num:'Noto Serif Thai',serif;
+  --card-r:4px; --btn-r:2px; --mark-ink:#E2C57A;
+}
+[data-theme=heritage] .hero{background:#13352A;color:#F7F4EC;padding:72px 0 64px;border-bottom:4px solid var(--accent)}
+[data-theme=heritage] .hero h1{color:#F7F4EC;font-weight:600} [data-theme=heritage] .hero h1 em{color:#E2C57A;font-weight:500}
+[data-theme=heritage] .hero p.lead{color:#D8D3C0} [data-theme=heritage] .hero-eyebrow{color:#E2C57A}
+[data-theme=heritage] .hero .btn-line{background:#E2C57A;color:#13352A;border-color:#E2C57A}
+[data-theme=heritage] .hero .btn-ghost{color:#F7F4EC;border-color:rgba(247,244,236,.4)}
+[data-theme=heritage] .hero-visual{border:1px solid rgba(226,197,122,.4);padding:18px}
+[data-theme=heritage] h2{position:relative;padding-bottom:12px}
+[data-theme=heritage] h2::after{content:'';position:absolute;left:0;bottom:0;width:48px;height:2px;background:var(--accent)}
+[data-theme=heritage] .cta-box h2::after{background:#E2C57A}
+[data-theme=heritage] .cta-box .btn-line{background:#E2C57A;color:#13352A;border-color:#E2C57A}
