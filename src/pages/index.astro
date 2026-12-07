@@ -1,62 +1,87 @@
 ---
 import Base from '../layouts/Base.astro';
 import OrderButtons from '../components/OrderButtons.astro';
-import { SITE, PRODUCT, CROPS, waterPerSet, costPerLitre, lineMessageUrl } from '../data/site';
+import { SITE, PRODUCT, CROPS, waterPerSet, costPerLitre, equivLiquid, lineMessageUrl } from '../data/site';
 const v1 = PRODUCT.variants[0];
 const v5 = PRODUCT.variants[2];
 const site = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, inLanguage: 'th', publisher: { '@id': `${SITE.url}/#org` } };
 const pillars = [
-  { icon: 'tag', t: 'คุ้มค่าต่อรอบปลูก', d: `ชุด 5 ลิตรตกค่าปุ๋ยประมาณ ${costPerLitre(v5).toFixed(2)} บาทต่อน้ำ 1 ลิตร ขวดเล็ก ค่าขนส่งต่ำ` },
-  { icon: 'droplet', t: 'ผสมเร็ว ลดเวลางาน', d: `ตวง A และ B อย่างละ ${SITE.dosePerLitre} cc ต่อลิตรแล้วเทได้ทันที ไม่ต้องชั่งหรือละลายผง` },
-  { icon: 'layers', t: 'ละลายใส เสถียร', d: 'ปุ๋ยน้ำแยก A/B ละลายหมด ไม่ตกตะกอน ไม่อุดตันระบบ NFT และหัวน้ำหยด' },
-  { icon: 'shield', t: 'มีทะเบียน ตรวจสอบได้', d: `ขึ้นทะเบียนกรมวิชาการเกษตร ${SITE.registrations.join(' และ ')}` },
+  { icon: 'layers', t: 'เข้มข้น 5 เท่า', d: `ใช้แค่ ${SITE.dosePerLitre} cc ต่อลิตร เทียบปุ๋ย AB น้ำทั่วไปราว ${SITE.typicalDose} cc ขวดเดียวทำน้ำปุ๋ยได้มากกว่า` },
+  { icon: 'tag', t: 'ต้นทุนต่อลิตรต่ำ', d: `ชุด 5 ลิตรตกราว ${costPerLitre(v5).toFixed(2)} บาทต่อน้ำปุ๋ย 1 ลิตร ปลูกสลัดกล่องโฟม 1 กล่องใช้ปุ๋ยไม่ถึง 5 บาทต่อรอบ` },
+  { icon: 'droplet', t: 'เนื้อเจล ผสมเร็ว', d: 'บีบหรือตวงแล้วคนให้ละลายในน้ำได้ทันที ไม่ต้องชั่งหรือละลายผงเอง ลดเวลางานผสมปุ๋ย' },
+  { icon: 'shield', t: 'โรงงานปุ๋ยของเราเอง', d: `ผลิตโดยโรงงาน MTgrow สมุทรสาคร ขึ้นทะเบียนกรมวิชาการเกษตร ${SITE.registrations.join(' และ ')}` },
 ];
+const per100 = { galahad: Math.round(SITE.dosePerLitre * 100), typical: Math.round(SITE.typicalDose * 100) };
 ---
-<Base title={SITE.name} description="ปุ๋ยกาลาฮัด ปุ๋ย AB สำหรับฟาร์มและธุรกิจปลูกพืชไร้ดิน คุ้มค่า ผสมเร็ว ละลายใส เสถียร มีทะเบียนกรมวิชาการเกษตร" schema={[site]}>
+<Base title={SITE.name} description="ปุ๋ยกาลาฮัด ปุ๋ย AB เนื้อเจลเข้มข้น 5 เท่า ใช้แค่ 0.7 cc ต่อน้ำ 1 ลิตร ต้นทุนต่อลิตรต่ำ ขนส่งเบา สำหรับผักไฮโดรโปนิกส์ มีทะเบียนกรมวิชาการเกษตร" schema={[site]}>
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow hero-eyebrow">ปุ๋ยสำหรับการปลูกพืชไร้ดินโดยเฉพาะ</p>
-        <h1>ปุ๋ย AB สำหรับฟาร์มไร้ดิน<br /><em>คุ้มค่า ผสมเร็ว ผลผลิตสม่ำเสมอ</em></h1>
-        <p class="lead">กาลาฮัดออกแบบมาเพื่อฟาร์มไฮโดรโปนิกส์และวัสดุปลูก ใช้แค่ {SITE.dosePerLitre} cc ต่อลิตร ละลายใสทุกครั้ง ช่วยให้ทีมผสมปุ๋ยได้เร็วขึ้นและคุมต้นทุนได้แม่นยำ</p>
+        <p class="eyebrow hero-eyebrow">ปุ๋ย AB เนื้อเจล สำหรับผักไฮโดรโปนิกส์</p>
+        <h1>ปุ๋ย AB เข้มข้น 5 เท่า<br /><em>ใช้แค่ {SITE.dosePerLitre} cc ต่อน้ำ 1 ลิตร</em></h1>
+        <p class="lead">ปุ๋ย AB น้ำทั่วไปใช้ราว {SITE.typicalDose} cc ต่อลิตร กาลาฮัดใช้น้อยกว่า 5 เท่า ชุด 5 ลิตรทำน้ำปุ๋ยได้ราว {waterPerSet(v5).toLocaleString('th-TH')} ลิตร ขนส่งเบา เก็บง่าย และคุมต้นทุนต่อรอบปลูกได้แม่นยำ</p>
         <div class="btn-row">
           <a class="btn btn-line" href={lineMessageUrl('สนใจปุ๋ยกาลาฮัดสำหรับฟาร์ม ขอใบเสนอราคา')} data-line-order>ขอใบเสนอราคาทาง LINE</a>
           <a class="btn btn-ghost" href="/calculator/">คำนวณต้นทุนปุ๋ย</a>
         </div>
       </div>
-      <div class="hero-visual"><picture><source srcset={PRODUCT.image} type="image/webp" /><img class="hero-img" src={PRODUCT.imagePng} alt="ปุ๋ย AB กาลาฮัด ขวด MT A และ MT B" width="760" height="688" fetchpriority="high" /></picture></div>
+      <div class="hero-visual"><span class="x5-badge" aria-hidden="true"><b>×5</b>เข้มข้น</span><picture><source srcset={PRODUCT.image} type="image/webp" /><img class="hero-img" src={PRODUCT.imagePng} alt="ปุ๋ย AB กาลาฮัด ขวด MT A และ MT B" width="760" height="688" fetchpriority="high" /></picture></div>
     </div>
     <div class="wave" aria-hidden="true"></div>
   </section>
 
   <section class="proof">
     <div class="wrap proof-grid">
+      <div><b class="num">×{SITE.concentration}</b><span>เข้มข้นกว่าปุ๋ย AB น้ำทั่วไป</span></div>
       <div><b class="num">{SITE.dosePerLitre} cc</b><span>A และ B ต่อน้ำ 1 ลิตร</span></div>
       <div><b class="num">{waterPerSet(v5).toLocaleString('th-TH')} L</b><span>น้ำปุ๋ยต่อชุด 5 ลิตร</span></div>
-      <div><b class="num">{SITE.phRange}</b><span>ช่วง pH ที่แนะนำ</span></div>
-      <div><b class="num">2</b><span>ทะเบียนกรมวิชาการเกษตร</span></div>
+      <div><b class="num">฿{costPerLitre(v5).toFixed(2)}</b><span>ค่าปุ๋ยต่อน้ำ 1 ลิตร</span></div>
     </div>
   </section>
 
   <section class="section">
+    <div class="wrap grid g2 x5-wrap">
+      <div>
+        <p class="eyebrow">เข้มข้น 5 เท่า หมายถึงอะไร</p>
+        <h2>ใช้น้อยกว่า ได้น้ำปุ๋ยเท่ากัน</h2>
+        <p>ทำน้ำปุ๋ย 100 ลิตร ปุ๋ย AB น้ำทั่วไปต้องใช้ A และ B อย่างละราว {per100.typical} cc ส่วนกาลาฮัดใช้แค่อย่างละ {per100.galahad} cc เพราะเนื้อเจลเข้มข้นกว่า ผสมแล้วค่า EC อยู่ราว {SITE.ecRange} µS/cm ช่วงเดียวกับที่ผักใบต้องการ</p>
+        <ul class="x5-points">
+          <li><b>ขวดเดียวเท่ากับ 5 ขวด</b> ชุด 5 ลิตรทำน้ำปุ๋ยได้เท่าปุ๋ยน้ำทั่วไปราว {equivLiquid(v5)} ลิตร</li>
+          <li><b>ขนส่งและเก็บง่ายกว่า</b> น้ำหนักและพื้นที่วางในโรงเรือนลดลงตามกัน</li>
+          <li><b>ซื้อน้อยครั้งลง</b> สต็อกปุ๋ยชุดเดียวใช้ได้นานขึ้น</li>
+        </ul>
+      </div>
+      <div class="card x5-compare" role="img" aria-label={`ทำน้ำปุ๋ย 100 ลิตร ปุ๋ย AB น้ำทั่วไปใช้อย่างละ ${per100.typical} cc กาลาฮัดใช้อย่างละ ${per100.galahad} cc`}>
+        <p class="x5-title">ปุ๋ยที่ต้องใช้ ทำน้ำปุ๋ย 100 ลิตร (ต่อขวด A หรือ B)</p>
+        <div class="x5-row"><span>ปุ๋ย AB น้ำทั่วไป</span><div class="x5-bar"><i style="width:100%"></i></div><b>{per100.typical} cc</b></div>
+        <div class="x5-row hl"><span>กาลาฮัด</span><div class="x5-bar"><i style={`width:${100 / SITE.concentration}%`}></i></div><b>{per100.galahad} cc</b></div>
+        <p class="x5-title" style="margin-top:22px">น้ำปุ๋ยที่ได้ จากปุ๋ย 5 ลิตร</p>
+        <div class="x5-row"><span>ปุ๋ย AB น้ำทั่วไป</span><div class="x5-bar"><i style={`width:${100 / SITE.concentration}%`}></i></div><b>≈ {Math.floor(5000 / SITE.typicalDose).toLocaleString('th-TH')} L</b></div>
+        <div class="x5-row hl"><span>กาลาฮัด</span><div class="x5-bar"><i style="width:100%"></i></div><b>≈ {waterPerSet(v5).toLocaleString('th-TH')} L</b></div>
+        <p class="small" style="margin-top:14px">เทียบจากอัตราใช้ ปุ๋ย AB น้ำทั่วไปในตลาดใช้ราว {SITE.typicalDose} cc ขึ้นไปต่อลิตร</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
     <div class="wrap">
       <p class="eyebrow">ทำไมฟาร์มเลือกกาลาฮัด</p>
-      <h2>ออกแบบเพื่อการทำงานจริงในฟาร์ม</h2>
+      <h2>เข้มข้นกว่า คุ้มกว่า ทำงานเร็วกว่า</h2>
       <div class="grid g4" style="margin-top:24px">
         {pillars.map((p) => <div class="card feature"><span class="ico"><img src={`/icons/${p.icon}.svg`} alt="" width="24" height="24" /></span><h3>{p.t}</h3><p>{p.d}</p></div>)}
       </div>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section">
     <div class="wrap grid g2" style="align-items:center">
       <div>
         <p class="eyebrow">สินค้า</p>
         <h2>{PRODUCT.name}</h2>
         <p>{PRODUCT.summary}</p>
         <table class="price-table">
-          <thead><tr><th>ขนาด</th><th>น้ำปุ๋ยที่ได้</th><th>ราคา</th></tr></thead>
-          <tbody>{PRODUCT.variants.map((v) => <tr><td>{v.name}</td><td>≈ {waterPerSet(v).toLocaleString('th-TH')} L</td><td><b>฿{v.price.toLocaleString('th-TH')}</b></td></tr>)}</tbody>
+          <thead><tr><th>ขนาด</th><th>น้ำปุ๋ยที่ได้</th><th>เทียบปุ๋ยน้ำทั่วไป</th><th>ราคา</th></tr></thead>
+          <tbody>{PRODUCT.variants.map((v) => <tr><td>{v.name}</td><td>≈ {waterPerSet(v).toLocaleString('th-TH')} L</td><td>{equivLiquid(v)} ลิตร</td><td><b>฿{v.price.toLocaleString('th-TH')}</b></td></tr>)}</tbody>
         </table>
         <div class="btn-row" style="margin-top:20px">
           <a class="btn btn-primary" href={`/products/${PRODUCT.slug}/`}>ดูรายละเอียดสินค้า</a>
@@ -68,7 +93,7 @@ const pillars = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section alt">
     <div class="wrap">
       <p class="eyebrow">การใช้งาน</p>
       <h2>รองรับผักใบและระบบปลูกหลัก</h2>
@@ -83,7 +108,7 @@ const pillars = [
     <div class="wrap cta-box">
       <div>
         <h2>สำหรับฟาร์มและผู้ค้าส่ง</h2>
-        <p>สั่งปริมาณมาก ขอราคาฟาร์ม หรือปรึกษาสูตรกับทีมงาน ติดต่อผ่าน LINE {SITE.lineId} หรือโทร {SITE.phone}</p>
+        <p>ปุ๋ยเข้มข้น 5 เท่า ค่าขนส่งต่อน้ำปุ๋ยต่ำกว่า เหมาะกับการสั่งเข้าฟาร์มและร้านค้า ขอราคาส่ง หรือปรึกษาสูตรกับทีมงาน ติดต่อผ่าน LINE {SITE.lineId} หรือโทร {SITE.phone}</p>
       </div>
       <OrderButtons text="สนใจสั่งปุ๋ยกาลาฮัดจำนวนมากสำหรับฟาร์ม" />
     </div>

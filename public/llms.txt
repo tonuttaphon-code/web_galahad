@@ -1,9 +1,9 @@
 # ปุ๋ยกาลาฮัด (Galahad fertilizer)
 
-> Galahad is a Thai fertilizer brand made only for soilless growing (hydroponics and substrate). Its current product is a two-part AB liquid nutrient for leafy vegetables, used at 0.7 cc of A and 0.7 cc of B per litre of water, with a recommended pH of 5.8–6.2. Registered with Thailand's Department of Agriculture: รส.2111247/2568 and รส.2111125/2568. Orders are taken via LINE Official Account @galahad, Shopee and Lazada.
+> Galahad is a Thai fertilizer brand made only for soilless growing (hydroponics and substrate). Its current product is a two-part AB gel nutrient for leafy vegetables, 5x concentrated: used at 0.7 cc of A and 0.7 cc of B per litre of water, versus about 3.5 cc per litre for typical liquid AB nutrients (EC after mixing about 1,400–1,700 µS/cm), with a recommended pH of 5.8–6.2. Made by the MTgrow fertilizer factory in Samut Sakhon. Registered with Thailand's Department of Agriculture: รส.2111247/2568 and รส.2111125/2568. Orders are taken via LINE Official Account @galahad, Shopee and Lazada.
 
 ## Product
-- [ปุ๋ย AB กาลาฮัด สูตรผักใบ](https://galahadfertilizer.com/products/galahad-ab-leafy/): sizes and prices in THB (1 L set 190, 1 L squeeze bottle set with built-in measure 289, 5 L set 850). One 1 L set mixes about 1,428 L of nutrient solution.
+- [ปุ๋ย AB กาลาฮัด เนื้อเจลเข้มข้น 5 เท่า สูตรผักใบ](https://galahadfertilizer.com/products/galahad-ab-leafy/): sizes and prices in THB (1 L set 190, 1 L squeeze bottle set with built-in measure 289, 5 L set 850). One 1 L set mixes about 1,428 L of nutrient solution; the 5 L set (about 7,142 L) equals roughly 25 L of typical liquid AB.
 
 ## Guides
 - [Fertilizer calculator](https://galahadfertilizer.com/calculator/): litres of water to cc of A and B, with cost.

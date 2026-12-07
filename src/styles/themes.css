@@ -234,3 +234,22 @@
 .page-banner h1{color:#fff}.page-banner p{color:#D6E6DA;margin:0}
 .calc-banner{background:linear-gradient(90deg,rgba(9,52,30,.95) 0%,rgba(12,70,40,.85) 50%,rgba(12,70,40,.35) 100%),url(/img/bg-calc-v2.jpg) center/cover no-repeat;background:linear-gradient(90deg,rgba(9,52,30,.95) 0%,rgba(12,70,40,.85) 50%,rgba(12,70,40,.35) 100%),image-set(url(/img/bg-calc-v2.webp) type("image/webp"),url(/img/bg-calc-v2.jpg) type("image/jpeg")) center/cover no-repeat}
 @media (max-width:760px){.crop-grid{grid-template-columns:1fr 1fr!important;gap:12px}.crop-grid .card{padding:10px}.crop-grid h3{font-size:16px}}
+/* x5 concentration copy */
+.hero-visual{position:relative}
+.x5-badge{position:absolute;top:6%;right:4%;z-index:2;width:104px;height:104px;border-radius:50%;background:#F07C1E;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:15px;line-height:1.1;box-shadow:0 8px 24px rgba(0,0,0,.25);border:3px solid #fff}
+.x5-badge b{font-size:38px;font-family:var(--num,inherit);line-height:1}
+.x5-wrap{align-items:center}
+.x5-points{list-style:none;padding:0;margin:18px 0 0}
+.x5-points li{padding:10px 0 10px 30px;position:relative;border-top:1px solid var(--line-c,#e5e7eb)}
+.x5-points li:before{content:"";position:absolute;left:4px;top:17px;width:12px;height:12px;border-radius:50%;background:#F07C1E}
+.x5-points b{display:block;color:var(--heading,#0E5A34)}
+.x5-compare{padding:26px}
+.x5-title{font-weight:600;margin:0 0 12px;color:var(--heading,#0E5A34)}
+.x5-row{display:grid;grid-template-columns:130px 1fr 82px;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.x5-row b{text-align:right;font-family:var(--num,inherit)}
+.x5-bar{height:22px;background:#EEF2EF;border-radius:6px;overflow:hidden}
+.x5-bar i{display:block;height:100%;background:#9AA8A0;border-radius:6px}
+.x5-row.hl span,.x5-row.hl b{color:#0E5A34;font-weight:700}
+.x5-row.hl .x5-bar i{background:linear-gradient(90deg,#0E5A34,#1E8A52)}
+@media (max-width:760px){.x5-badge{width:80px;height:80px;font-size:12px}.x5-badge b{font-size:28px}.x5-row{grid-template-columns:96px 1fr 70px;font-size:13px}.price-table{font-size:13px}}
+.x5-note{background:#FFF4EA;border-left:4px solid #F07C1E;padding:10px 14px;border-radius:6px;font-weight:500}

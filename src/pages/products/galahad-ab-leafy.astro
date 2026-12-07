@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import OrderButtons from '../../components/OrderButtons.astro';
-import { SITE, PRODUCT, waterPerSet, costPerLitre, lineMessageUrl } from '../../data/site';
+import { SITE, PRODUCT, waterPerSet, costPerLitre, equivLiquid, lineMessageUrl } from '../../data/site';
 const url = `${SITE.url}/products/${PRODUCT.slug}/`;
 const schema = [{
   '@context': 'https://schema.org',
@@ -14,6 +14,8 @@ const schema = [{
   category: 'Hydroponic nutrient / ปุ๋ยไฮโดรโปนิกส์',
   additionalProperty: [
     { '@type': 'PropertyValue', name: 'อัตราใช้', value: `A และ B อย่างละ ${SITE.dosePerLitre} cc ต่อน้ำ 1 ลิตร` },
+    { '@type': 'PropertyValue', name: 'ความเข้มข้น', value: `เข้มข้น ${SITE.concentration} เท่า เทียบอัตราใช้ปุ๋ย AB น้ำทั่วไป (ราว ${SITE.typicalDose} cc ต่อลิตร)` },
+    { '@type': 'PropertyValue', name: 'EC หลังผสม', value: `${SITE.ecRange} µS/cm` },
     { '@type': 'PropertyValue', name: 'pH ที่แนะนำ', value: SITE.phRange },
     { '@type': 'PropertyValue', name: 'ทะเบียนกรมวิชาการเกษตร', value: SITE.registrations.join(', ') },
   ],
@@ -37,18 +39,19 @@ const schema = [{
         <picture><source srcset="/img/product-scene-v2.webp" type="image/webp" /><img src="/img/product-scene-v2.jpg" alt="ปุ๋ย AB กาลาฮัด ขวด MT A และ MT B ในโรงเรือนไฮโดรโปนิกส์" width="1536" height="1024" style="border-radius:var(--card-r)" /></picture>
       </div>
       <div>
-        <span class="tag">ไฮโดรโปนิกส์</span> <span class="tag">ผักใบ</span>
+        <span class="tag">เข้มข้น 5 เท่า</span> <span class="tag">เนื้อเจล</span> <span class="tag">ผักใบไฮโดรโปนิกส์</span>
         <h1 style="margin-top:10px">{PRODUCT.name}</h1>
         <p>{PRODUCT.summary}</p>
+        <p class="x5-note">ปุ๋ย AB น้ำทั่วไปใช้ราว {SITE.typicalDose} cc ต่อลิตร กาลาฮัดใช้ {SITE.dosePerLitre} cc จึงทำน้ำปุ๋ยได้มากกว่า 5 เท่าต่อขวด</p>
         <div class="variants">
           {PRODUCT.variants.map((v) => (
             <div class="variant">
-              <div><b style="font-family:var(--head)">{v.name}</b><div class="small">ผสมน้ำได้ประมาณ {waterPerSet(v).toLocaleString('th-TH')} ลิตร · ≈ {costPerLitre(v).toFixed(2)} บาท/ลิตร</div></div>
+              <div><b style="font-family:var(--head)">{v.name}</b><div class="small">ผสมน้ำได้ประมาณ {waterPerSet(v).toLocaleString('th-TH')} ลิตร · ≈ {costPerLitre(v).toFixed(2)} บาท/ลิตร · เทียบเท่าปุ๋ยน้ำทั่วไป {equivLiquid(v)} ลิตร</div></div>
               <div style="text-align:right"><div class="price">฿{v.price.toLocaleString('th-TH')}</div><a class="small" href={lineMessageUrl(`สนใจสั่ง ${v.name} (${v.price} บาท)`)} data-line-order>สั่งชุดนี้ทาง LINE</a></div>
             </div>
           ))}
         </div>
-        <OrderButtons text="สนใจสั่งปุ๋ย AB กาลาฮัด สูตรผักใบ" />
+        <OrderButtons text="สนใจสั่งปุ๋ย AB กาลาฮัด เข้มข้น 5 เท่า" />
         <p class="small" style="margin-top:14px">ราคาเดียวกับร้านบน Shopee · ค่าส่งและโปรโมชันสอบถามทาง LINE</p>
       </div>
     </div>
@@ -60,10 +63,13 @@ const schema = [{
         <h2>ข้อมูลสินค้า</h2>
         <table>
           <tbody>
-            <tr><th scope="row">ประเภท</th><td>ปุ๋ยน้ำเข้มข้น 2 ส่วน (A และ B)</td></tr>
-            <tr><th scope="row">อัตราใช้</th><td>A และ B อย่างละ {SITE.dosePerLitre} cc ต่อน้ำ 1 ลิตร</td></tr>
+            <tr><th scope="row">ประเภท</th><td>ปุ๋ย AB เนื้อเจล 2 ส่วน (MT A และ MT B)</td></tr>
+            <tr><th scope="row">ความเข้มข้น</th><td>5 เท่า เทียบอัตราใช้ปุ๋ย AB น้ำทั่วไป (ราว {SITE.typicalDose} cc ต่อลิตร)</td></tr>
+            <tr><th scope="row">อัตราใช้</th><td>A และ B อย่างละ {SITE.dosePerLitre} cc ต่อน้ำ 1 ลิตร · ต้นกล้าใช้ครึ่งอัตรา</td></tr>
+            <tr><th scope="row">EC หลังผสม</th><td>{SITE.ecRange} µS/cm</td></tr>
             <tr><th scope="row">pH ที่แนะนำ</th><td>{SITE.phRange}</td></tr>
-            <tr><th scope="row">เหมาะกับ</th><td>ผักใบ ระบบกล่องโฟม NFT และ Ebb &amp; Flow</td></tr>
+            <tr><th scope="row">เหมาะกับ</th><td>ผักสลัด ผักไทย-จีน ระบบกล่องโฟม NFT DFT และ Ebb &amp; Flow</td></tr>
+            <tr><th scope="row">ผู้ผลิต</th><td>โรงงานปุ๋ย MTgrow สมุทรสาคร</td></tr>
             <tr><th scope="row">ทะเบียน</th><td>กรมวิชาการเกษตร {SITE.registrations.join(', ')}</td></tr>
           </tbody>
         </table>
@@ -71,10 +77,10 @@ const schema = [{
       <div>
         <h2>วิธีใช้สั้นๆ</h2>
         <ol class="steps">
-          <li>เติมน้ำสะอาดลงถังตามปริมาณที่ต้องการ</li>
+          <li>เขย่าขวดก่อนใช้ แล้วเติมน้ำสะอาดลงถังตามปริมาณที่ต้องการ</li>
           <li>ใส่ปุ๋ย A {SITE.dosePerLitre} cc ต่อน้ำ 1 ลิตร คนให้ละลาย</li>
           <li>ใส่ปุ๋ย B ในปริมาณเท่ากัน คนอีกครั้ง</li>
-          <li>วัดและปรับ pH ให้อยู่ที่ {SITE.phRange}</li>
+          <li>วัด EC ให้อยู่ราว {SITE.ecRange} µS/cm และปรับ pH ให้อยู่ที่ {SITE.phRange}</li>
         </ol>
         <p class="warn">ห้ามเทปุ๋ย A กับ B ผสมกันตรงๆ ก่อนลงน้ำ</p>
         <a class="btn btn-primary" href="/calculator/">คำนวณปุ๋ยตามขนาดถัง</a>
